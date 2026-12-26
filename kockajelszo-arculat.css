@@ -15,402 +15,416 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/jetbrains-mono-700.woff2') format('woff2');unicode-range:U+0020,U+0021,U+0022,U+0023,U+0024,U+0025,U+0026,U+0027,U+0028,U+0029,U+002A,U+002B,U+002C,U+002D,U+002E,U+002F,U+0030,U+0031,U+0032,U+0033,U+0034,U+0035,U+0036,U+0037,U+0038,U+0039,U+003A,U+003B,U+003C,U+003D,U+003E,U+003F,U+0040,U+0041,U+0042,U+0043,U+0044,U+0045,U+0046,U+0047,U+0048,U+0049,U+004A,U+004B,U+004C,U+004D,U+004E,U+004F,U+0050,U+0051,U+0052,U+0053,U+0054,U+0055,U+0056,U+0057,U+0058,U+0059,U+005A,U+005B,U+005C,U+005D,U+005E,U+005F,U+0060,U+0061,U+0062,U+0063,U+0064,U+0065,U+0066,U+0067,U+0068,U+0069,U+006A,U+006B,U+006C,U+006D,U+006E,U+006F,U+0070,U+0071,U+0072,U+0073,U+0074,U+0075,U+0076,U+0077,U+0078,U+0079,U+007A,U+007B,U+007C,U+007D,U+007E,U+00B7,U+00C1,U+00C9,U+00CD,U+00D3,U+00D6,U+00D7,U+00DA,U+00DC,U+00E1,U+00E9,U+00ED,U+00F3,U+00F6,U+00FA,U+00FC,U+2013,U+2014,U+2019,U+201D,U+201E,U+2026}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/jetbrains-mono-700-hu.woff2') format('woff2');unicode-range:U+0020,U+0041,U+00C1,U+0150,U+0151,U+0170,U+0171}
 /* =====================================================================
-   Kockajelszó – új arculat (a Ravasz négyes / Táblajátékok színvilága)
-   A diceware-theme.css UTÁN kell betölteni. Csak felülír, nem töröl:
-   minden szabály :root előtaggal, a régi szabályokkal azonos vagy
-   nagyobb erősséggel, a színek változókból jönnek, így ugyanaz a
+   Kockajelszó arculat
+   A diceware-theme.css UTÁN kell betölteni: csak az index.html-ben
+   használt elemeket írja felül. Minden szín változóból jön, ezért egy
    szabály a világos és a sötét témában is érvényes.
    ===================================================================== */
 
-/* ---------- Színek: világos téma ---------- */
+/* ---------- Színek: világos ---------- */
 :root {
+  color-scheme: light;
   --ui-font-stack: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --kj-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
   --kj-mono: "JetBrains Mono", ui-monospace, Consolas, Menlo, monospace;
+  --kj-ease: cubic-bezier(.23, 1, .32, 1);
 
   --background-color: #eef2f8;
   --text-color: #0f172a;
 
   --kj-bg: #eef2f8;
-  --kj-bg-img:
-    radial-gradient(900px 600px at 0% -10%, rgba(34, 211, 238, .16), transparent 60%),
-    radial-gradient(800px 600px at 110% 110%, rgba(251, 113, 133, .12), transparent 60%);
+  --kj-nav: rgba(238, 242, 248, .88);
+  --kj-card: #ffffff;
+  --kj-surface: #f3f6fa;
+  --kj-surface-hover: #e9eef5;
+  --kj-field: #ffffff;
+  --kj-raised: #ffffff;
   --kj-text: #0f172a;
   --kj-muted: #52607a;
-  --kj-border: rgba(15, 23, 42, .12);
-  --kj-border-strong: rgba(15, 23, 42, .24);
-  --kj-surface: rgba(15, 23, 42, .035);
-  --kj-card: linear-gradient(160deg, #ffffff 0%, #f6f8fc 100%);
-  --kj-card-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 18px 40px -24px rgba(15, 23, 42, .28);
-  --kj-field: #ffffff;
-  --kj-nav: rgba(238, 242, 248, .82);
-
-  --kj-blue: #22d3ee;          /* fő gomb háttere */
-  --kj-blue-ink: #04202a;      /* szöveg a kék gombon */
-  --kj-blue-line: #0891b2;     /* kék keret, kiemelés világos háttéren */
-  --kj-blue-soft: rgba(34, 211, 238, .14);
-  --kj-red: #e11d48;
-  --kj-red-soft: rgba(251, 113, 133, .14);
-  --kj-gold: #b45309;          /* arany szöveg világos háttéren */
-  --kj-gold-line: #f59e0b;
-  --kj-gold-soft: rgba(251, 191, 36, .16);
-  --kj-violet: #7c3aed;
-  --kj-green: #047857;
-  --kj-green-soft: rgba(16, 185, 129, .14);
-
-  --kj-result-bg: #fffbeb;     /* a jelmondat mezője */
-  --kj-result-ink: #92400e;
-  --kj-track: rgba(15, 23, 42, .10);
-  --kj-focus: rgba(34, 211, 238, .35);
-}
-
-/* ---------- Színek: sötét téma ---------- */
-[data-theme="dark"] {
-  --background-color: #060a17;
-  --text-color: #e2e8f0;
-
-  --kj-bg: #060a17;
-  --kj-bg-img:
-    radial-gradient(900px 600px at 0% -10%, rgba(34, 211, 238, .13), transparent 60%),
-    radial-gradient(800px 600px at 110% 110%, rgba(251, 113, 133, .13), transparent 60%),
-    linear-gradient(160deg, #121b35 0%, #0a0f1f 55%, #060a17 100%);
-  --kj-text: #e2e8f0;
-  --kj-muted: #94a3b8;
-  --kj-border: rgba(148, 163, 184, .16);
-  --kj-border-strong: rgba(148, 163, 184, .34);
-  --kj-surface: rgba(255, 255, 255, .04);
-  --kj-card: radial-gradient(120% 90% at 30% 0%, rgba(148,163,184,.08), transparent 60%), linear-gradient(160deg, #18233f 0%, #0d1428 100%);
-  --kj-card-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 24px 48px -24px rgba(2, 6, 23, .8);
-  --kj-field: rgba(2, 6, 23, .45);
-  --kj-nav: rgba(6, 10, 23, .78);
+  --kj-border: rgba(15, 23, 42, .10);
+  --kj-border-strong: rgba(15, 23, 42, .22);
+  --kj-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 32px -20px rgba(15, 23, 42, .22);
+  --kj-thumb-shadow: 0 1px 3px rgba(15, 23, 42, .22);
 
   --kj-blue: #22d3ee;
+  --kj-blue-hover: #4bdcf2;
   --kj-blue-ink: #04202a;
-  --kj-blue-line: #22d3ee;
-  --kj-blue-soft: rgba(34, 211, 238, .12);
-  --kj-red: #fb7185;
-  --kj-red-soft: rgba(251, 113, 133, .12);
-  --kj-gold: #fbbf24;
-  --kj-gold-line: #fbbf24;
-  --kj-gold-soft: rgba(251, 191, 36, .10);
-  --kj-violet: #a78bfa;
-  --kj-green: #6ee7b7;
-  --kj-green-soft: rgba(16, 185, 129, .14);
+  --kj-blue-line: #0e7490;
+  --kj-blue-soft: #e0f7fb;
+  --kj-red: #be123c;
+  --kj-red-soft: #ffe9ed;
+  --kj-gold: #92400e;
+  --kj-gold-line: #e2a93b;
+  --kj-gold-soft: #fff8e6;
+  --kj-violet: #7c3aed;
+  --kj-green: #047857;
+  --kj-green-soft: #e3f7ef;
+  --kj-track: #cbd4e1;
+  --kj-meter: #e2e8f0;
+  --kj-focus: #0e7490;
+}
 
-  --kj-result-bg: rgba(2, 6, 23, .55);
-  --kj-result-ink: #fbbf24;
-  --kj-track: rgba(148, 163, 184, .18);
-  --kj-focus: rgba(34, 211, 238, .30);
+/* ---------- Színek: sötét ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background-color: #0a1020;
+  --text-color: #e6ebf4;
+
+  --kj-bg: #0a1020;
+  --kj-nav: rgba(10, 16, 32, .86);
+  --kj-card: #121a2f;
+  --kj-surface: #1a2440;
+  --kj-surface-hover: #222e4f;
+  --kj-field: #0c1326;
+  --kj-raised: #33426b;
+  --kj-text: #e6ebf4;
+  --kj-muted: #9aa8c0;
+  --kj-border: rgba(170, 188, 220, .14);
+  --kj-border-strong: rgba(170, 188, 220, .28);
+  --kj-shadow: none;
+  --kj-thumb-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+
+  --kj-blue-line: #22d3ee;
+  --kj-blue-soft: #11354a;
+  --kj-red: #fb8c9f;
+  --kj-red-soft: #3a1a2a;
+  --kj-gold: #fbbf24;
+  --kj-gold-line: #8a6a22;
+  --kj-gold-soft: #1c1a1f;
+  --kj-violet: #8b5cf6;
+  --kj-green: #6ee7b7;
+  --kj-green-soft: #11332f;
+  --kj-track: #3a4664;
+  --kj-meter: #26314f;
+  --kj-focus: #22d3ee;
 }
 
 /* ---------- Alap ---------- */
 :root, :root body {
-  background-color: var(--kj-bg);
+  height: auto;
+  background: var(--kj-bg);
   color: var(--kj-text);
   font-family: var(--ui-font-stack);
 }
-:root body {
-  background-image: var(--kj-bg-img);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  line-height: 1.6;
+:root {
+  overflow-x: clip;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
-:root h1, :root h2, :root h3, :root h4 { font-family: var(--kj-display); letter-spacing: -.01em; }
-:root h2 { color: var(--kj-text); }
-:root a { color: var(--kj-blue-line); text-underline-offset: 2px; }
-:root a:hover { color: var(--kj-text); }
+:root body {
+  min-height: 100svh;
+  overflow-x: clip;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+:root h1, :root h2, :root h3 { font-family: var(--kj-display); color: var(--kj-text); text-wrap: balance; }
+:root a { color: var(--kj-blue-line); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 :root code, :root kbd {
-  font-family: var(--kj-mono); font-size: .88em;
-  background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: 5px; padding: .05em .35em;
+  font-family: var(--kj-mono); font-size: .875em;
+  background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: 4px; padding: 0 4px;
 }
 :root ::selection { background: rgba(34, 211, 238, .30); }
-:root :focus-visible { outline: 2px solid var(--kj-gold-line); outline-offset: 2px; }
+:root :focus-visible { outline: 2px solid var(--kj-focus); outline-offset: 2px; }
+:root button, :root a, :root label, :root select { touch-action: manipulation; }
+:root button, :root .dw-radio-row label { -webkit-user-select: none; user-select: none; }
+:root button:active { background-color: revert-layer; }
+[hidden] { display: none !important; }
+
+/* Témaváltáskor minden egyszerre vált színt, nem elemenként úszik át. */
+:root.kj-tema-valt *, :root.kj-tema-valt *::before, :root.kj-tema-valt *::after { transition: none !important; }
 
 /* ---------- Fejsor ---------- */
-:root .navbar,
-[data-theme="dark"] .navbar {
+:root .navbar {
+  flex-wrap: nowrap;
+  min-height: 56px;
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
   background: var(--kj-nav);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--kj-border);
-  padding: .6rem 1.1rem;
 }
-:root .navbar a.logo-link,
-:root .dw-theme-toggle,
-[data-theme="dark"] .dw-theme-toggle {
-  display: inline-grid; place-items: center;
-  width: 40px; height: 40px; padding: 0;
-  border-radius: 10px;
-  border: 1px solid var(--kj-border);
-  background: var(--kj-surface);
-  color: var(--kj-text);
-  transition: border-color .18s ease, transform .18s ease;
+:root .navbar-right { flex-wrap: nowrap; gap: 8px; }
+:root .kj-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--kj-display); font-weight: 800; font-size: 1.125rem; letter-spacing: -.01em;
+  color: var(--kj-text); text-decoration: none;
 }
-:root .navbar a.logo-link { color: var(--kj-gold); }
-:root .navbar a.logo-link:hover,
-:root .dw-theme-toggle:hover { border-color: var(--kj-gold-line); transform: translateY(-1px); }
-:root .navbar svg, :root .dw-theme-toggle svg { width: 18px; height: 18px; }
+.kj-brand img { width: 28px; height: 28px; display: block; }
+:root .navbar a.logo-link {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 10px;
+  color: var(--kj-muted);
+  transition: color .15s ease, transform .16s var(--kj-ease);
+}
+:root .navbar a.logo-link svg { width: 20px; height: 20px; }
 
-/* ---------- Fejléc ---------- */
-:root .dw-hero { padding: 5.25rem 1rem 1.25rem; }
-:root .dw-hero h1,
-[data-theme="dark"] .dw-hero h1 {
-  font-family: var(--kj-display); font-weight: 800;
-  font-size: clamp(1.9rem, 4.6vw, 2.8rem); line-height: 1.05; letter-spacing: -.02em;
-  color: var(--kj-text);
+/* Világos-sötét kapcsoló: 44 px magas érintési felület, 32 px magas sín */
+.kj-theme {
+  position: relative; flex: none;
+  width: 64px; height: 44px; margin: 0; padding: 0;
+  border: 0; border-radius: 12px; background: none; color: var(--kj-muted); cursor: pointer;
 }
-:root .dw-hero p, [data-theme="dark"] .dw-hero p { color: var(--kj-muted); }
+:root .kj-theme:active { background: none; }
+.kj-theme::before {
+  content: ""; position: absolute; inset: 6px 0;
+  border-radius: 16px; background: var(--kj-surface-hover); border: 1px solid var(--kj-border);
+}
+.kj-theme-thumb {
+  position: absolute; top: 9px; left: 3px; width: 26px; height: 26px;
+  border-radius: 13px; background: var(--kj-raised); box-shadow: var(--kj-thumb-shadow);
+  transition: transform .22s var(--kj-ease);
+}
+:root .navbar .kj-theme svg {
+  position: absolute; top: 14px; width: 16px; height: 16px;
+}
+.kj-sun { left: 8px; color: var(--kj-gold); }
+.kj-moon { right: 8px; }
+[data-theme="dark"] .kj-theme-thumb { transform: translateX(32px); }
+[data-theme="dark"] .kj-sun { color: var(--kj-muted); }
+[data-theme="dark"] .kj-moon { color: var(--kj-gold); }
 
-/* ---------- Kártyák, szövegblokkok ---------- */
-:root .dw-card,
-[data-theme="dark"] .dw-card {
-  background: var(--kj-card);
-  border: 1px solid var(--kj-border);
-  border-radius: 18px;
-  box-shadow: var(--kj-card-shadow);
-  padding: 1.5rem 1.5rem 1.6rem;
+/* ---------- Oldalváz ---------- */
+:root .dw-hero, :root .dw-card, :root .dw-info-block, :root .kj-install {
+  width: calc(100% - 32px); max-width: 800px; margin-inline: auto;
 }
-:root .dw-card h2,
-[data-theme="dark"] .dw-card h2 { color: var(--kj-text); font-weight: 800; font-size: 1.35rem; }
-:root .dw-info-block { color: var(--kj-text); }
-:root .dw-info-block p, :root .dw-info-block li { color: var(--kj-text); }
-:root .dw-info-block h2,
-[data-theme="dark"] .dw-info-block h2 {
-  color: var(--kj-text); font-weight: 800; font-size: 1.35rem;
-  border-bottom: 2px solid var(--kj-gold-line);
+:root .dw-hero { padding: calc(env(safe-area-inset-top, 0px) + 96px) 0 32px; text-align: left; }
+:root .dw-hero h1 {
+  margin: 0; font-weight: 800; font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+  line-height: 1.1; letter-spacing: -.02em; color: var(--kj-text);
 }
-:root .dw-info-block h3,
-[data-theme="dark"] .dw-info-block h3 { color: var(--kj-gold); }
-:root .dw-source-note { color: var(--kj-muted); font-size: .9rem; }
+:root .dw-hero p { margin: 12px 0 0; max-width: 56ch; font-size: 1.0625rem; line-height: 1.5; color: var(--kj-muted); text-wrap: pretty; }
 
-/* ---------- Szószedet választó (szegmens) ---------- */
-:root .dw-list-btn,
-[data-theme="dark"] .dw-list-btn {
-  background: var(--kj-surface);
-  color: var(--kj-text);
-  border: 1px solid var(--kj-border);
-  border-radius: 12px;
-  font-weight: 600;
+:root .dw-card {
+  margin-bottom: 32px; padding: 28px;
+  background: var(--kj-card); border: 1px solid var(--kj-border); border-radius: 20px;
+  box-shadow: var(--kj-shadow);
 }
-:root .dw-list-btn small { color: var(--kj-muted); opacity: 1; font-weight: 400; }
-:root .dw-list-btn:hover { border-color: var(--kj-border-strong); }
-:root .dw-list-btn.is-active,
-[data-theme="dark"] .dw-list-btn.is-active {
-  background: var(--kj-blue-soft);
-  color: var(--kj-text);
-  border-color: var(--kj-blue-line);
-  box-shadow: inset 0 -3px 0 var(--kj-blue-line);
+:root .dw-card h2, :root .dw-info-block h2 {
+  display: block; margin: 0 0 16px; padding: 0; border: 0;
+  font-weight: 800; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; color: var(--kj-text);
 }
-:root .dw-list-meta,
-[data-theme="dark"] .dw-list-meta {
-  background: var(--kj-surface); color: var(--kj-muted);
-  border-left: 3px solid var(--kj-gold-line); border-radius: 8px;
+:root .dw-info-block { margin-bottom: 48px; }
+:root .dw-info-block p, :root .dw-info-block li { margin: 0 0 12px; max-width: 70ch; line-height: 1.65; text-wrap: pretty; }
+:root .dw-info-block ol, :root .dw-info-block ul { margin: 0 0 12px; padding-left: 24px; }
+:root .dw-info-block li::marker { color: var(--kj-muted); font-variant-numeric: tabular-nums; }
+:root .dw-info-block .dw-source-note { color: var(--kj-muted); font-size: .9375rem; }
+
+/* ---------- Szószedet ---------- */
+:root .dw-list-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+:root .dw-list-btn {
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-width: 0; padding: 12px 16px;
+  background: var(--kj-surface); color: var(--kj-text);
+  border: 1px solid transparent; border-radius: 12px;
+  font-weight: 600; font-size: 1rem; line-height: 1.3;
+  transition: background-color .15s ease, border-color .15s ease, transform .16s var(--kj-ease);
 }
-:root .dw-list-meta.is-error,
-[data-theme="dark"] .dw-list-meta.is-error { background: var(--kj-red-soft); color: var(--kj-red); border-left-color: var(--kj-red); }
+:root .dw-list-btn small { margin-top: 4px; font-size: .8125rem; font-weight: 400; line-height: 1.4; color: var(--kj-muted); opacity: 1; }
+:root .dw-list-btn.is-active { background: var(--kj-blue-soft); color: var(--kj-text); border-color: var(--kj-blue-line); }
+:root .dw-list-meta {
+  margin: 0 0 12px; padding: 12px 16px; border: 0; border-radius: 12px;
+  background: var(--kj-red-soft); color: var(--kj-red); font-size: .9375rem;
+}
 
 /* ---------- Szavak száma ---------- */
-:root .dw-count-btn,
-[data-theme="dark"] .dw-count-btn {
+:root .dw-count-row { display: grid; grid-template-columns: repeat(5, 1fr) 1.4fr 1.4fr; gap: 8px; margin: 0 0 16px; }
+:root .dw-count-btn {
+  min-width: 0; min-height: 44px; padding: 0 8px;
   background: var(--kj-surface); color: var(--kj-text);
-  border: 1px solid var(--kj-border); border-radius: 10px;
-  font-family: var(--kj-display); font-weight: 700; font-size: 1.05rem;
+  border: 1px solid transparent; border-radius: 10px;
+  font-family: var(--ui-font-stack); font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums;
+  transition: background-color .15s ease, border-color .15s ease, transform .16s var(--kj-ease);
 }
-:root .dw-count-btn:hover,
-[data-theme="dark"] .dw-count-btn:hover { background: var(--kj-blue-soft); color: var(--kj-text); border-color: var(--kj-blue-line); }
-:root .dw-count-btn.is-active, :root .dw-count-btn.active, :root .dw-count-btn[aria-pressed="true"],
-[data-theme="dark"] .dw-count-btn.is-active, [data-theme="dark"] .dw-count-btn.active, [data-theme="dark"] .dw-count-btn[aria-pressed="true"] {
-  background: var(--kj-blue); color: var(--kj-blue-ink); border-color: var(--kj-blue);
-}
-:root .dw-count-btn.action,
-[data-theme="dark"] .dw-count-btn.action {
-  background: transparent; color: var(--kj-gold); border-color: var(--kj-gold-line);
-  font-family: var(--ui-font-stack); font-size: .95rem;
-}
-:root .dw-count-btn.action:hover,
-[data-theme="dark"] .dw-count-btn.action:hover { background: var(--kj-gold-soft); color: var(--kj-gold); }
+:root .dw-count-btn.is-active { background: var(--kj-blue-soft); border-color: var(--kj-blue-line); color: var(--kj-text); }
+:root .dw-count-btn.action { background: transparent; border-color: var(--kj-border-strong); color: var(--kj-text); white-space: nowrap; }
+.kj-ico { width: 18px; height: 18px; flex: none; }
+.dw-count-btn .kj-ico { vertical-align: -4px; margin-right: 6px; }
 
 /* ---------- A jelmondat ---------- */
-:root #passphraseOutput,
-[data-theme="dark"] #passphraseOutput,
-:root .dw-dice-passphrase,
-[data-theme="dark"] .dw-dice-passphrase {
-  font-family: var(--kj-mono); font-weight: 500;
-  background: var(--kj-result-bg); color: var(--kj-result-ink);
+:root .dw-output-wrap { margin: 0 0 16px; }
+:root #passphraseOutput, :root .dw-dice-passphrase {
+  display: block; width: 100%; margin: 0; padding: 16px;
+  min-height: calc(3em + 34px); resize: none; overflow: hidden;
+  font-family: var(--kj-mono); font-weight: 500; font-size: 1.375rem; line-height: 1.5; letter-spacing: 0;
+  word-break: normal; overflow-wrap: anywhere;
+  background: var(--kj-gold-soft); color: var(--kj-gold);
   border: 1px solid var(--kj-gold-line); border-radius: 14px;
-  box-shadow: inset 0 2px 8px rgba(0,0,0,.08), 0 0 0 4px var(--kj-gold-soft);
 }
-[data-theme="dark"] #passphraseOutput,
-[data-theme="dark"] .dw-dice-passphrase { text-shadow: 0 0 12px rgba(251, 191, 36, .25); }
 :root #passphraseOutput::placeholder { color: var(--kj-muted); font-style: normal; }
-:root .dw-output-meta,
-[data-theme="dark"] .dw-output-meta { color: var(--kj-muted); }
-:root .dw-output-meta strong { color: var(--kj-text); font-family: var(--kj-display); }
+:root #passphraseOutput:focus, :root .dw-dice-passphrase:focus { outline: 2px solid var(--kj-focus); outline-offset: 2px; }
+:root .dw-output-meta { margin: 8px 0 12px; font-size: .875rem; color: var(--kj-muted); }
+:root .dw-output-meta strong, :root .dw-entropy-summary strong { font-family: inherit; font-weight: 600; color: var(--kj-text); font-variant-numeric: tabular-nums; }
+.kj-output-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 
 /* ---------- Gombok ---------- */
-:root .btn { border-radius: 10px; font-family: var(--ui-font-stack); }
-:root .btn.primary {
-  background: var(--kj-blue); color: var(--kj-blue-ink);
-  border: 1px solid var(--kj-blue); font-weight: 700;
-  box-shadow: 0 8px 22px -12px rgba(34, 211, 238, .9);
+:root .btn {
+  gap: 8px; min-height: 48px; padding: 0 20px; margin: 0;
+  border: 1px solid transparent; border-radius: 12px;
+  font-family: var(--ui-font-stack); font-size: 1rem; font-weight: 600; line-height: 1.2;
+  transition: background-color .15s ease, border-color .15s ease, transform .16s var(--kj-ease);
 }
-:root .btn.primary:hover { background: #67e8f9; }
-:root .btn.primary:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
-:root button:active { background-color: inherit; }
-:root .btn.primary:active { background: #22d3ee; }
-:root #copyBtn.copy-ok, :root #diceCopyBtn.copy-ok { background: #34d399 !important; border-color: #34d399 !important; color: #022c22 !important; }
-:root #copyBtn.copy-fail, :root #diceCopyBtn.copy-fail { background: #fb7185 !important; border-color: #fb7185 !important; color: #2b060d !important; }
+:root .btn.primary, :root .btn.primary:active { background: var(--kj-blue); color: var(--kj-blue-ink); }
+:root .btn.kj-secondary, :root .btn.kj-secondary:active { background: transparent; color: var(--kj-text); border-color: var(--kj-border-strong); }
+:root button:disabled { opacity: .45; cursor: not-allowed; }
+:root #copyBtn.copy-ok, :root #diceCopyBtn.copy-ok { background: #34d399 !important; color: #022c22 !important; }
+:root #copyBtn.copy-fail, :root #diceCopyBtn.copy-fail { background: #fb7185 !important; color: #2b060d !important; }
+:root .btn:not(:disabled):active, :root .dw-count-btn:not(:disabled):active, :root .dw-list-btn:active, :root .navbar a.logo-link:active { transform: scale(.97); }
 
 /* ---------- Beállítások ---------- */
-:root .dw-options,
-[data-theme="dark"] .dw-options { border-top: 1px solid var(--kj-border); }
-:root .dw-option-group h3,
-[data-theme="dark"] .dw-option-group h3 {
-  font-family: var(--ui-font-stack); font-size: .72rem; font-weight: 700;
-  letter-spacing: .12em; color: var(--kj-muted);
+:root .dw-options { grid-template-columns: 1fr 1.35fr; gap: 24px 32px; margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid var(--kj-border); }
+:root .dw-option-group h3 {
+  margin: 0 0 12px; font-family: var(--ui-font-stack); font-weight: 600; font-size: .9375rem; line-height: 1.4;
+  letter-spacing: 0; text-transform: none; color: var(--kj-muted);
 }
-:root .dw-radio-row label,
-[data-theme="dark"] .dw-radio-row label {
-  background: var(--kj-surface); color: var(--kj-text);
-  border: 1px solid var(--kj-border); border-radius: 9px; font-weight: 600;
+:root .dw-option-group .dw-toggle-row + h3 { margin-top: 24px; }
+:root .dw-radio-row { display: grid; grid-template-columns: repeat(4, auto); gap: 4px; padding: 4px; border-radius: 12px; background: var(--kj-surface); }
+:root .dw-radio-row label {
+  display: grid; place-items: center; min-height: 40px; padding: 0 8px;
+  background: transparent; border: 1px solid transparent; border-radius: 8px;
+  font-size: .9375rem; font-weight: 500; color: var(--kj-muted);
+  transition: background-color .15s ease, color .15s ease;
 }
-:root .dw-radio-row label:hover { border-color: var(--kj-border-strong); }
-:root .dw-radio-row label:has(input:checked),
-[data-theme="dark"] .dw-radio-row label:has(input:checked) {
-  background: var(--kj-blue-soft); color: var(--kj-text);
-  border-color: var(--kj-blue-line); box-shadow: inset 0 -2px 0 var(--kj-blue-line);
-}
-:root .dw-radio-row label:has(input:focus-visible) { outline: 2px solid var(--kj-gold-line); outline-offset: 2px; }
-:root .dw-toggle-row label.toggle-text { color: var(--kj-text); font-weight: 600; }
-:root .dw-toggle-row small { color: var(--kj-muted); font-weight: 400; }
-
-/* kapcsoló: mint a játékokban, bekapcsolva lila */
-:root .toggle {
-  width: 46px; height: 26px; flex: 0 0 46px;
-  background: var(--kj-track);
-  border-radius: 999px;
-}
-:root .dw-toggle-row .toggle { flex: 0 0 46px; }
-:root .toggle::before {
-  top: 3px; left: 3px; width: 20px; height: 20px;
-  border: 0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.25);
-  transition: transform .2s ease;
-}
+:root .dw-radio-row label:has(input:checked) { background: var(--kj-raised); color: var(--kj-text); border-color: var(--kj-border-strong); }
+:root .dw-radio-row label:has(input:focus-visible) { outline: 2px solid var(--kj-focus); outline-offset: 2px; }
+:root .dw-toggle-row { gap: 12px; margin: 0; padding: 8px 0; min-height: 44px; align-items: flex-start; }
+:root .dw-toggle-row label.toggle-text { flex: 1; font-size: 1rem; font-weight: 500; line-height: 1.4; color: var(--kj-text); }
+:root .dw-toggle-row small { margin-top: 2px; font-size: .875rem; font-weight: 400; line-height: 1.4; color: var(--kj-muted); }
+:root .dw-toggle-row .toggle { flex: 0 0 44px; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: var(--kj-track); transition: background-color .15s ease; }
+:root .toggle::before { top: 3px; left: 3px; width: 20px; height: 20px; border: 0; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s var(--kj-ease); }
 :root .toggle:checked { background-color: var(--kj-violet); }
-:root .toggle:checked::before { transform: translateX(20px); }
-:root .toggle:focus-visible { outline: 2px solid var(--kj-gold-line); outline-offset: 2px; }
+:root .toggle:checked::before { transform: translateX(18px); }
+:root .toggle:focus-visible { outline: 2px solid var(--kj-focus); outline-offset: 2px; }
 
 /* ---------- Entrópia ---------- */
-:root .dw-entropy-summary { color: var(--kj-muted); }
-:root .dw-entropy-summary strong,
-[data-theme="dark"] .dw-entropy-summary strong { color: var(--kj-text); font-family: var(--kj-display); font-size: 1.2rem; }
-:root .dw-meter,
-[data-theme="dark"] .dw-meter { background: var(--kj-track); height: 12px; border-radius: 999px; }
-:root .meter-fill { border-radius: 999px; }
-:root .meter-weak      { background: #fb7185; }
-:root .meter-fair      { background: #fbbf24; }
-:root .meter-good      { background: #22d3ee; }
-:root .meter-strong    { background: #34d399; }
-:root .meter-excellent { background: linear-gradient(90deg, #22d3ee, #a78bfa); box-shadow: 0 0 12px rgba(167, 139, 250, .45); }
+:root .dw-entropy-summary { align-items: center; margin-top: 24px; font-size: .9375rem; color: var(--kj-muted); }
+:root .dw-entropy-summary strong { font-size: 1.125rem; }
+:root .dw-meter { height: 8px; margin: 12px 0 0; border-radius: 4px; background: var(--kj-meter); }
+:root .meter-fill { width: 100%; border-radius: 4px; transform: translateX(-100%); transition: transform .3s var(--kj-ease), background-color .2s ease; }
+:root .meter-weak { background: #fb7185; }
+:root .meter-fair { background: #fbbf24; }
+:root .meter-good { background: #22d3ee; }
+:root .meter-strong { background: #34d399; }
+:root .meter-excellent { background: #a78bfa; }
+:root .entropy-label { padding: 4px 10px; border-radius: 8px; font-size: .875rem; font-weight: 600; line-height: 1.3; background: var(--kj-surface); color: var(--kj-muted); }
+:root .entropy-weak { background: #fb7185; color: #2b060d; }
+:root .entropy-fair { background: #fbbf24; color: #1c1300; }
+:root .entropy-good { background: #22d3ee; color: #03232b; }
+:root .entropy-strong { background: #34d399; color: #022c22; }
+:root .entropy-excellent { background: #a78bfa; color: #160c33; }
 
-/* minősítés: a játékok címkéi */
-:root .entropy-label {
-  font-family: var(--kj-mono); font-size: .74rem; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase;
-  border-radius: 6px; padding: .2rem .5rem;
-  background: var(--kj-surface); color: var(--kj-muted); border: 1px solid var(--kj-border);
+:root .dw-crack-heading { margin: 32px 0 8px; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+:root .dw-crack-subheading { display: block; font-family: var(--ui-font-stack); font-weight: 400; font-size: .875rem; color: var(--kj-muted); }
+:root .crack-table { margin: 0; font-size: .9375rem; line-height: 1.4; }
+:root .crack-table th, :root .crack-table td { padding: 10px 0; border-bottom: 1px solid var(--kj-border); vertical-align: baseline; color: var(--kj-text); }
+:root .crack-table tbody tr:last-child td { border-bottom: 0; }
+:root .crack-table th { font-size: .875rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--kj-muted); }
+:root .crack-table td:last-child, :root .crack-table th.crack-time-th { padding-left: 16px; text-align: right; }
+:root .crack-table td.crack-time { font-family: var(--ui-font-stack); font-weight: 600; font-variant-numeric: tabular-nums; }
+:root .dw-crack-note { margin: 12px 0 0; font-size: .875rem; line-height: 1.5; color: var(--kj-muted); text-wrap: pretty; }
+
+/* ---------- Telepítés, frissítés ---------- */
+.kj-install { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.kj-install p { margin: 0; line-height: 1.5; color: var(--kj-muted); text-wrap: pretty; }
+.kj-install strong { display: block; color: var(--kj-text); font-weight: 600; }
+.kj-install .btn { flex: none; }
+.kj-toast {
+  position: fixed; z-index: 1001; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 420px; margin-inline: auto; padding: 8px 8px 8px 16px;
+  background: var(--kj-card); color: var(--kj-text);
+  border: 1px solid var(--kj-border-strong); border-radius: 16px; box-shadow: 0 12px 32px -12px rgba(2, 6, 23, .45);
+  transition: opacity .25s var(--kj-ease), transform .25s var(--kj-ease);
 }
-:root .entropy-weak      { background: #fb7185; color: #2b060d; border-color: #fb7185; }
-:root .entropy-fair      { background: #fbbf24; color: #1c1300; border-color: #fbbf24; }
-:root .entropy-good      { background: #22d3ee; color: #03232b; border-color: #22d3ee; }
-:root .entropy-strong    { background: #34d399; color: #022c22; border-color: #34d399; }
-:root .entropy-excellent { background: #a78bfa; color: #160c33; border-color: #a78bfa; }
-
-/* feltörési idő táblázat */
-:root .dw-crack-heading { font-size: 1rem; color: var(--kj-text); margin-top: 1.5rem; }
-:root .dw-crack-subheading { font-family: var(--ui-font-stack); font-weight: 400; color: var(--kj-muted); font-size: .9rem; }
-:root .crack-table th, :root .crack-table td,
-[data-theme="dark"] .crack-table th, [data-theme="dark"] .crack-table td { border-bottom: 1px solid var(--kj-border); }
-:root .crack-table th,
-[data-theme="dark"] .crack-table th { color: var(--kj-muted); font-family: var(--ui-font-stack); font-size: .72rem; letter-spacing: .1em; }
-:root .crack-table td { color: var(--kj-text); }
-:root .crack-time { font-family: var(--kj-mono); color: var(--kj-gold); }
-:root .crack-table th.crack-time-th { text-align: right; }
-:root .dw-crack-note { color: var(--kj-muted); font-size: .85rem; }
+@starting-style { .kj-toast { opacity: 0; transform: translateY(16px); } }
+:root .kj-toast .btn { min-height: 44px; border-radius: 10px; }
 
 /* ---------- Figyelmeztetés ---------- */
-:root .dw-warning,
-[data-theme="dark"] .dw-warning {
+:root .dw-warning {
+  margin: 0; padding: 20px 24px; line-height: 1.6;
   background: var(--kj-gold-soft); color: var(--kj-text);
-  border: 1px solid rgba(251, 191, 36, .45); border-left: 4px solid var(--kj-gold-line);
-  border-radius: 14px;
+  border: 1px solid var(--kj-border); border-radius: 16px;
 }
-:root .dw-warning strong { color: var(--kj-gold); }
+:root .dw-warning strong { font-size: inherit; font-weight: 600; }
+:root .dw-warning h2 { margin-bottom: 8px; font-size: 1.125rem; color: var(--kj-gold); }
+:root .dw-warning p { margin: 0; }
 
-/* ---------- Kockadobás → szó ---------- */
-:root .dw-dice-desc { color: var(--kj-muted); }
-:root .dw-dice-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--kj-muted); }
-:root .dw-dice-select,
-[data-theme="dark"] .dw-dice-select,
-:root .custom-dropdown select {
-  font-family: var(--ui-font-stack); font-weight: 600;
-  background: var(--kj-field); color: var(--kj-text);
-  border: 1px solid var(--kj-border-strong); border-radius: 10px;
-  padding: .7rem 2.2rem .7rem .85rem;
+/* ---------- Kockadobás ---------- */
+:root .dw-dice-desc { margin: 0 0 20px; color: var(--kj-muted); text-wrap: pretty; }
+:root .dw-dice-lookup-row { display: grid; grid-template-columns: 200px 1fr auto; align-items: end; gap: 12px; margin: 0; }
+:root .dw-dice-label { display: block; margin-bottom: 8px; font-size: .875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--kj-muted); }
+:root .dw-dice-select, :root #diceRollInput {
+  width: 100%; height: 48px; min-height: 0; margin: 0;
+  background-color: var(--kj-field); color: var(--kj-text);
+  border: 1px solid var(--kj-border-strong); border-radius: 12px; transition: none;
 }
-:root .custom-dropdown select:focus { border-color: var(--kj-blue-line); box-shadow: 0 0 0 3px var(--kj-focus); }
-:root .custom-dropdown::after { color: var(--kj-muted); font-size: 12px; }
-:root .dw-dice-select option { background: #0d1428; color: #e2e8f0; }
-:root:not([data-theme="dark"]) .dw-dice-select option { background: #ffffff; color: #0f172a; }
-:root .dw-dice-input,
-[data-theme="dark"] .dw-dice-input,
-:root #diceRollInput,
-[data-theme="dark"] #diceRollInput {
-  font-family: var(--kj-mono);
-  background: var(--kj-field); color: var(--kj-text);
-  border: 1px solid var(--kj-border-strong); border-radius: 10px;
+:root .dw-dice-select { padding: 0 40px 0 16px; font-family: var(--ui-font-stack); font-size: 1rem; font-weight: 500; }
+:root .dw-dice-select option { background: var(--kj-card); color: var(--kj-text); }
+:root #diceRollInput { padding: 0 16px; font-family: var(--kj-mono); font-weight: 500; font-size: 1.125rem; letter-spacing: .08em; }
+:root #diceRollInput::placeholder { color: var(--kj-muted); font-family: inherit; font-style: normal; opacity: .75; }
+:root .dw-dice-select:focus, :root #diceRollInput:focus { border-color: var(--kj-focus); outline: 1px solid var(--kj-focus); outline-offset: 0; box-shadow: none; }
+:root .custom-dropdown::after {
+  content: ""; top: auto; bottom: 21px; right: 18px; width: 8px; height: 8px;
+  border: solid var(--kj-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
-:root .dw-dice-input:focus, :root #diceRollInput:focus,
-:root #passphraseOutput:focus, :root .dw-dice-passphrase:focus {
-  border: 1px solid var(--kj-blue-line); box-shadow: 0 0 0 3px var(--kj-focus); outline: none;
-}
-:root .dw-dice-input::placeholder, :root #diceRollInput::placeholder { color: var(--kj-muted); font-style: normal; letter-spacing: .05em; }
-:root .dw-dice-ok,
-[data-theme="dark"] .dw-dice-ok {
-  background: var(--kj-green-soft); color: var(--kj-green);
-  border-left: 4px solid #34d399; border-radius: 10px; font-family: var(--kj-mono);
-}
-:root .dw-dice-error,
-[data-theme="dark"] .dw-dice-error {
-  background: var(--kj-gold-soft); color: var(--kj-text);
-  border-left: 4px solid var(--kj-gold-line); border-radius: 10px;
-}
-:root .dw-dice-collected-wrap,
-[data-theme="dark"] .dw-dice-collected-wrap { border-top: 1px solid var(--kj-border); }
-:root .dw-dice-collected-header { color: var(--kj-muted); }
-:root .dw-dice-clear-btn,
-[data-theme="dark"] .dw-dice-clear-btn { border: 1px solid var(--kj-border-strong); color: var(--kj-muted); border-radius: 9px; background: transparent; }
-:root .dw-dice-clear-btn:hover { border-color: var(--kj-red); color: var(--kj-red); }
-:root .dw-dice-chip,
-[data-theme="dark"] .dw-dice-chip {
-  font-family: var(--kj-mono);
-  background: var(--kj-gold-soft); color: var(--kj-result-ink);
-  border: 1px solid var(--kj-gold-line); border-radius: 9px;
-}
+:root .dw-dice-result { min-height: 48px; margin: 12px 0 0; padding: 12px 16px; border: 0; border-radius: 12px; font-size: 1rem; line-height: 1.5; font-weight: 500; transition: none; }
+:root .dw-dice-result:empty { visibility: hidden; }
+:root .dw-dice-ok { background: var(--kj-green-soft); color: var(--kj-green); font-family: var(--kj-mono); }
+:root .dw-dice-error { background: var(--kj-surface); color: var(--kj-muted); font-weight: 400; }
+#diceCollectedWrap { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--kj-border); }
+:root .dw-dice-collected-header { margin: 0 0 12px; color: var(--kj-muted); }
+:root .dw-dice-clear-btn { min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid var(--kj-border-strong); border-radius: 10px; font-size: .9375rem; font-weight: 500; color: var(--kj-text); background: transparent; }
+:root .dw-dice-word-list { gap: 8px; margin: 0; }
+:root .dw-dice-chip { gap: 0; padding: 0 0 0 12px; border: 1px solid var(--kj-gold-line); border-radius: 10px; background: var(--kj-gold-soft); color: var(--kj-gold); font-family: var(--kj-mono); font-size: .9375rem; }
+:root .dw-dice-chip-del { min-width: 40px; min-height: 40px; padding: 0; margin: 0; font-size: 1.125rem; opacity: .75; }
+:root .dw-dice-options { margin-bottom: 24px; }
+:root #diceCopyBtn { margin: 12px 0 0; }
 
 /* ---------- Lábléc ---------- */
-:root .dw-footer,
-[data-theme="dark"] .dw-footer { color: var(--kj-muted); font-size: .85rem; }
-:root .dw-footer + .dw-footer { padding-top: 0; }
+:root .dw-footer {
+  width: calc(100% - 32px); max-width: 800px; margin: 0 auto; padding: 24px 0;
+  border-top: 1px solid var(--kj-border);
+  text-align: left; font-size: .875rem; line-height: 1.6; color: var(--kj-muted);
+}
+:root .dw-footer + .dw-footer { padding: 0 0 calc(32px + env(safe-area-inset-bottom, 0px)); border-top: 0; }
 
-/* ---------- Mobil ---------- */
-@media (max-width: 600px) {
-  :root .dw-card, [data-theme="dark"] .dw-card { padding: 1.1rem 1rem 1.2rem; border-radius: 16px; width: 94%; }
-  :root .dw-info-block { width: 94%; }
-  :root .dw-hero { padding: 4.75rem 1rem 1rem; }
-  :root .dw-list-btn { min-width: 0; }
+/* ---------- Egér: hover csak ott, ahol valóban van ---------- */
+@media (hover: hover) and (pointer: fine) {
+  :root a:hover { color: var(--kj-text); }
+  :root .navbar a.logo-link:hover { color: var(--kj-gold); }
+  .kj-theme:hover::before { border-color: var(--kj-border-strong); }
+  :root .dw-list-btn:not(.is-active):hover, :root .dw-count-btn:not(.is-active):not(:disabled):hover, :root .btn.kj-secondary:hover { background: var(--kj-surface-hover); color: var(--kj-text); }
+  :root .btn.primary:not(:disabled):hover { background: var(--kj-blue-hover); }
+  :root .dw-radio-row label:hover { color: var(--kj-text); }
+  :root .dw-dice-clear-btn:hover { border-color: var(--kj-red); color: var(--kj-red); }
+}
+/* Érintőn a régi téma hover-színei beragadnának; itt semlegesítjük őket. */
+@media not all and (hover: hover) and (pointer: fine) {
+  :root .dw-list-btn:not(.is-active):hover, :root .dw-count-btn:not(.is-active):not(.action):hover { background: var(--kj-surface); color: var(--kj-text); border-color: transparent; }
+  :root .dw-count-btn.action:hover { background: transparent; color: var(--kj-text); border-color: var(--kj-border-strong); }
+  :root .btn.primary:hover { background: var(--kj-blue); }
+  :root .btn.kj-secondary:hover { background: transparent; }
+  :root .dw-dice-clear-btn:hover { border-color: var(--kj-border-strong); color: var(--kj-text); }
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width: 640px) {
+  :root .dw-hero { padding: calc(env(safe-area-inset-top, 0px) + 76px) 0 20px; }
+  :root .dw-hero p { margin-top: 8px; font-size: 1rem; }
+  :root .dw-card { padding: 20px 16px; }
+  :root .dw-card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+  :root .dw-list-btn { padding: 12px; font-size: .9375rem; }
+  :root .dw-count-row { grid-template-columns: repeat(10, 1fr); }
+  :root .dw-count-row [data-count] { grid-column: span 2; }
+  :root .dw-count-row .action { grid-column: span 5; }
+  :root #passphraseOutput, :root .dw-dice-passphrase { min-height: calc(4.5em + 34px); font-size: 1.25rem; }
+  :root .btn { padding: 0 16px; }
+  :root .dw-options { grid-template-columns: minmax(0, 1fr); }
+  :root .dw-dice-lookup-row { grid-template-columns: minmax(0, 1fr) auto; }
+  :root .dw-dice-lookup-row .custom-dropdown { grid-column: 1 / -1; }
+  :root .dw-warning { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root .navbar a.logo-link, :root .dw-theme-toggle, :root .toggle::before { transition: none; }
+  :root { scroll-behavior: auto; }
+  :root *, :root *::before, :root *::after { transition-duration: .01ms !important; }
 }
-:root .crack-table td.crack-time,
-:root .crack-table td:last-child:not(:first-child) { text-align: right; }

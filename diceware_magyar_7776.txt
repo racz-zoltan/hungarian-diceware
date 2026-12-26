@@ -312,17 +312,17 @@
 12335	állóvíz
 12336	állvány
 12341	álmodozó
-12342	álmos
+12342	ágazat
 12343	álmosít
 12344	álnév
 12345	álomhozó
-12346	álompor
+12346	alakít
 12351	álomszép
 12352	álruha
 12353	általkel
 12354	ámbrás
 12355	ámde
-12356	ámít
+12356	alsóház
 12361	ámul
 12362	ánizs
 12363	ánizsos
@@ -330,7 +330,7 @@
 12365	ápoló
 12366	április
 12411	áprilisi
-12412	árad
+12412	amatőr
 12413	áramlat
 12414	áramlás
 12415	árapály
@@ -366,7 +366,7 @@
 12465	árverez
 12466	árverés
 12511	árvíz
-12512	ásít
+12512	alvás
 12513	ásónyom
 12514	ásvány
 12515	ásványi
@@ -488,7 +488,7 @@
 13231	átoszt
 13232	átöblít
 13233	átölel
-13234	átömlik
+13234	állapot
 13235	átönt
 13236	átörökít
 13241	átörököl
@@ -643,7 +643,7 @@
 13646	banánhéj
 13651	banda
 13652	bandita
-13653	bandzsít
+13653	bányász
 13654	bank
 13655	bankett
 13656	bankfiók
@@ -674,7 +674,7 @@
 14141	bádogoz
 14142	bágyadt
 14143	bágyatag
-14144	bájital
+14144	babrál
 14145	bálna
 14146	bálnafaj
 14151	bálterem
@@ -690,7 +690,7 @@
 14165	beálló
 14166	beáraz
 14211	beázik
-14212	bebáboz
+14212	bárónő
 14213	beborít
 14214	beborult
 14215	beburkol
@@ -704,7 +704,7 @@
 14231	becsapás
 14232	becsavar
 14233	becserél
-14234	becslés
+14234	bázis
 14235	becslő
 14236	becsődül
 14241	becsszó
@@ -800,12 +800,12 @@
 14511	belelát
 14512	belelóg
 14513	belelök
-14514	belemárt
-14515	belenéz
+14514	behemót
+14515	bánat
 14516	belerejt
 14521	belesúg
 14522	belesüt
-14523	beletölt
+14523	bíróság
 14524	belevaló
 14525	belevés
 14526	belégzés
@@ -870,7 +870,7 @@
 14665	beszámoz
 14666	beszédes
 15111	beszédű
-15112	beszélt
+15112	bisztró
 15113	beszínez
 15114	beszorít
 15115	beszór
@@ -902,7 +902,7 @@
 15161	betonút
 15162	betonvas
 15163	betódul
-15164	betölt
+15164	betyár
 15165	betöltés
 15166	betöltő
 15211	betöm
@@ -955,7 +955,7 @@
 15326	bérszint
 15331	biankó
 15332	bibe
-15333	bibeszár
+15333	bogár
 15334	biccent
 15335	bicepsz
 15336	bicikli
@@ -1068,7 +1068,7 @@
 15635	borsodó
 15636	borsoz
 15641	borsó
-15642	borsózik
+15642	bólogat
 15643	borstörő
 15644	borul
 15645	borz
@@ -1094,10 +1094,10 @@
 16121	bőrápoló
 16122	bőrcipő
 16123	bőregér
-16124	bőrfotel
+16124	bohóc
 16125	bőrgyár
 16126	bőröndös
-16131	bőrruha
+16131	bölény
 16132	bőrtáska
 16133	brekeg
 16134	bridzs
@@ -1171,7 +1171,7 @@
 16326	cakkos
 16331	cammog
 16332	cáfolat
-16333	cápa
+16333	cégér
 16334	cápabőr
 16335	cefre
 16336	cella
@@ -1278,7 +1278,7 @@
 16625	csalóka
 16626	csapadék
 16631	csapat
-16632	csapágy
+16632	cserép
 16633	csapás
 16634	csapda
 16635	csapdos
@@ -1533,11 +1533,11 @@
 22132	diadém
 22133	diafilm
 22134	diagram
-22135	diákélet
+22135	dandár
 22136	diákjegy
 22141	diákkori
 22142	diáktárs
-22143	dicséret
+22143	dédelget
 22144	dicsérő
 22145	dicsfény
 22146	dicsőít
@@ -1634,7 +1634,7 @@
 22421	döntő
 22422	dörgés
 22423	dörmög
-22424	dörög
+22424	detektív
 22425	dörrent
 22426	dörzsöl
 22431	dörzsölt
@@ -1642,7 +1642,7 @@
 22433	drazsé
 22434	drágakő
 22435	drágáll
-22436	drágít
+22436	dézsa
 22441	drágul
 22442	drágulás
 22443	drámai
@@ -1663,7 +1663,7 @@
 22466	dugdos
 22511	dugulás
 22512	dumál
-22513	dumás
+22513	dollár
 22514	dunszt
 22515	dunyha
 22516	dupla
@@ -1689,7 +1689,7 @@
 22552	dzsem
 22553	dzsip
 22554	dzsungel
-22555	ebéd
+22555	ébresztő
 22556	ebédidő
 22561	ebédlő
 22562	ebihal
@@ -1703,7 +1703,7 @@
 22614	edző
 22615	edződik
 22616	egerész
-22621	egér
+22621	édesapa
 22622	egérfogó
 22623	egérlyuk
 22624	egérút
@@ -1719,7 +1719,7 @@
 22642	egybekel
 22643	egybeköt
 22644	egybemos
-22645	egybeönt
+22645	égbolt
 22646	egyberáz
 22651	egybesüt
 22652	egybevág
@@ -1957,7 +1957,7 @@
 24116	eltiltás
 24121	eltipor
 24122	eltökél
-24123	eltölt
+24123	éghajlat
 24124	eltörik
 24125	eltört
 24126	eltúloz
@@ -2072,7 +2072,7 @@
 24431	esőztet
 24432	esőztető
 24433	este
-24434	estefelé
+24434	ékszer
 24435	estélyi
 24436	eszeget
 24441	eszencia
@@ -2120,7 +2120,7 @@
 24551	fagy
 24552	fagyálló
 24553	fagyizó
-24554	fagykár
+24554	fakéreg
 24555	fagylalt
 24556	fagyöngy
 24561	fagypont
@@ -2174,7 +2174,7 @@
 25121	fasor
 25122	faszén
 25123	fatelep
-25124	fatörzs
+25124	fáraó
 25125	favágó
 25126	fazekas
 25131	fazék
@@ -2199,7 +2199,7 @@
 25162	fecske
 25163	fedelű
 25164	fedezet
-25165	fedezék
+25165	farönk
 25166	fedél
 25211	fedélzet
 25212	fedőkő
@@ -2211,7 +2211,7 @@
 25222	fejel
 25223	fejetlen
 25224	fejezet
-25225	fejfájós
+25225	fennsík
 25226	fejhossz
 25231	fejkendő
 25232	fejlámpa
@@ -2254,11 +2254,11 @@
 25333	felez
 25334	felező
 25335	felébred
-25336	feléled
+25336	ficánkol
 25341	felépít
 25342	felépül
 25343	felér
-25344	felfelé
+25344	földrajz
 25345	felfér
 25346	felfogad
 25351	felfogás
@@ -2324,7 +2324,7 @@
 25531	felvonó
 25532	felzúdul
 25533	felzúg
-25534	fenék
+25534	főnév
 25535	fennakad
 25536	fennálló
 25541	fennkölt
@@ -2340,7 +2340,7 @@
 25555	ferde
 25556	ferdít
 25561	ferdítés
-25562	festék
+25562	fotogén
 25563	festékes
 25564	festés
 25565	festmény
@@ -2538,7 +2538,7 @@
 26525	fotós
 26526	fotóz
 26531	fóbia
-26532	fóka
+26532	fülcimpa
 26533	fókaprém
 26534	fókusz
 26535	fólia
@@ -2554,14 +2554,14 @@
 26553	fösvény
 26554	főárboc
 26555	főbérlő
-26556	főcím
+26556	függöny
 26561	főépület
 26562	főfal
 26563	főhős
 26564	főiskola
 26565	főként
 26566	főnix
-26611	főnök
+26611	fúvóka
 26612	főorvos
 26613	főpincér
 26614	főpróba
@@ -2731,17 +2731,17 @@
 31446	gátol
 31451	gátőr
 31452	gázálarc
-31453	gázbeton
-31454	gázcsap
+31453	géniusz
+31454	geológia
 31455	gázcső
 31456	gázfőző
 31461	gázfűtés
 31462	gázláng
 31463	gázló
-31464	gázolaj
+31464	gyökér
 31465	gázóra
 31466	gázpedál
-31511	gázszag
+31511	gömbölyű
 31512	gejzír
 31513	gepárd
 31514	gereblye
@@ -2819,7 +2819,7 @@
 32114	görény
 32115	görget
 32116	görgő
-32121	göröngy
+32121	gőzhajó
 32122	gőzfelhő
 32123	gőzfürdő
 32124	gőzgép
@@ -2937,7 +2937,7 @@
 32432	hajgumi
 32433	hajháló
 32434	hajigál
-32435	hajít
+32435	hallás
 32436	hajító
 32441	hajkefe
 32442	hajlakk
@@ -3022,7 +3022,7 @@
 32653	hasal
 32654	hasáb
 32655	hasizom
-32656	hasít
+32656	hattyú
 32661	hasíték
 32662	hasított
 32663	hasogat
@@ -3044,7 +3044,7 @@
 33131	határsáv
 33132	határzár
 33133	hatásfok
-33134	hatásos
+33134	hegység
 33135	hatású
 33136	hatékony
 33141	havas
@@ -3058,9 +3058,9 @@
 33153	háborgat
 33154	háborgó
 33155	háborít
-33156	hála
+33156	hajózik
 33161	hálaadás
-33162	hálátlan
+33162	hárfa
 33163	hálóing
 33164	hálótárs
 33165	hálózat
@@ -3072,7 +3072,7 @@
 33215	hámozó
 33216	háncs
 33221	hápog
-33222	hárít
+33222	harkály
 33223	hárító
 33224	hársfa
 33225	hársméz
@@ -3082,7 +3082,7 @@
 33233	hátizsák
 33234	hátlap
 33235	hátoldal
-33236	hátra
+33236	hímzés
 33241	hátraarc
 33242	hátradob
 33243	hátradől
@@ -3091,7 +3091,7 @@
 33246	hátrarúg
 33251	hátsó
 33252	háttér
-33253	hátul
+33253	hírnök
 33254	hátulja
 33255	hátulra
 33256	hátú
@@ -3226,7 +3226,7 @@
 33633	homlokú
 33634	homok
 33635	homokóra
-33636	homokvár
+33636	homogén
 33641	homorít
 33642	homorú
 33643	honlap
@@ -3324,7 +3324,7 @@
 34315	húsbolt
 34316	húsevő
 34321	húsipar
-34322	húsipari
+34322	hordár
 34323	húsleves
 34324	húsos
 34325	húsvét
@@ -3342,7 +3342,7 @@
 34345	hüvelyk
 34346	hűség
 34351	hűséges
-34352	hűsít
+34352	hozomány
 34353	hűsítő
 34354	hűsölő
 34355	hűtés
@@ -3356,7 +3356,7 @@
 34411	ideális
 34412	idecitál
 34413	idefárad
-34414	idefelé
+34414	illékony
 34415	ideg
 34416	idegen
 34421	idegenül
@@ -3402,8 +3402,8 @@
 34525	ifjúkori
 34526	ifjúság
 34531	ifjúsági
-34532	igazán
-34533	igazít
+34532	idény
+34533	ispán
 34534	igazítás
 34535	igazodás
 34536	igazodik
@@ -3486,7 +3486,7 @@
 35145	invitál
 35146	ipar
 35151	iparág
-35152	iparosít
+35152	ízület
 35153	iparűzés
 35154	irattár
 35155	iránt
@@ -3662,7 +3662,7 @@
 35641	jófajta
 35642	jófejű
 35643	jóformán
-35644	jóga
+35644	jászol
 35645	jógázik
 35646	jóízű
 35651	jókedv
@@ -3875,7 +3875,7 @@
 36634	kefir
 36635	keksz
 36636	kelbimbó
-36641	kellék
+36641	kabóca
 36642	kellékes
 36643	kellő
 36644	keltető
@@ -3939,7 +3939,7 @@
 41222	kettős
 41223	kettőz
 41224	ketyeg
-41225	keverék
+41225	kékes
 41226	keverés
 41231	keverő
 41232	kevésbé
@@ -3963,7 +3963,7 @@
 41262	kényes
 41263	kényszer
 41264	képernyő
-41265	képesít
+41265	kövér
 41266	képeslap
 41311	képi
 41312	képkeret
@@ -3996,7 +3996,7 @@
 41355	késpenge
 41356	kész
 41361	készétel
-41362	készít
+41362	kiáltás
 41363	készítő
 41364	készlet
 41365	készpénz
@@ -4191,7 +4191,7 @@
 42322	kitér
 42323	kitérő
 42324	kitoló
-42325	kitölt
+42325	kézirat
 42326	kitörő
 42331	kitűnő
 42332	kitűz
@@ -4265,7 +4265,7 @@
 42524	komód
 42525	komótos
 42526	komponál
-42531	kompót
+42531	klarinét
 42532	koncert
 42533	kondér
 42534	kondizik
@@ -4355,7 +4355,7 @@
 43154	könny
 43155	könnyes
 43156	könnyű
-43161	köntös
+43161	klubház
 43162	könyök
 43163	könyv
 43164	könyvcím
@@ -4372,7 +4372,7 @@
 43223	körbeül
 43224	körbezár
 43225	köré
-43226	körhinta
+43226	kócsag
 43231	körjárat
 43232	körlevél
 43233	környék
@@ -4494,7 +4494,7 @@
 43545	lankás
 43546	lapátnyi
 43551	lapátol
-43552	lapít
+43552	lajhár
 43553	lapító
 43554	lapos
 43555	laptop
@@ -4514,7 +4514,7 @@
 43621	lábszár
 43622	lábtempó
 43623	lábujj
-43624	láda
+43624	lábfej
 43625	lágyul
 43626	láma
 43631	lámpa
@@ -4531,7 +4531,7 @@
 43646	lángész
 43651	lángoló
 43652	lángolt
-43653	lángos
+43653	leány
 43654	lángvágó
 43655	lárifári
 43656	lárma
@@ -4569,7 +4569,7 @@
 44152	leendő
 44153	leépítés
 44154	lefedő
-44155	lefelé
+44155	lámpás
 44156	lefotóz
 44161	leföldel
 44162	lefő
@@ -4627,7 +4627,7 @@
 44326	lencsés
 44331	lendít
 44332	lendül
-44333	lenéz
+44333	légtér
 44334	lenéző
 44335	lengés
 44336	lengő
@@ -4636,7 +4636,7 @@
 44343	lenyírat
 44344	leopárd
 44345	leöblít
-44346	leönt
+44346	lézer
 44351	lepárló
 44352	lepárol
 44353	lepedő
@@ -4663,9 +4663,9 @@
 44426	letép
 44431	letér
 44432	letét
-44433	letölt
+44433	likőr
 44434	letör
-44435	letöröl
+44435	lovász
 44436	leutánoz
 44441	leülepít
 44442	leürít
@@ -4699,7 +4699,7 @@
 44526	légy
 44531	lélegzet
 44532	lélegzik
-44533	lélek
+44533	legény
 44534	lény
 44535	lényeges
 44536	lényegi
@@ -4711,7 +4711,7 @@
 44546	létező
 44551	létra
 44552	létrehoz
-44553	libabőr
+44553	légcső
 44554	libamáj
 44555	libasor
 44556	libatoll
@@ -4813,7 +4813,7 @@
 45236	marcipán
 45241	margarin
 45242	margó
-45243	marhabőr
+45243	mérges
 45244	markolat
 45245	markoló
 45246	marok
@@ -4855,9 +4855,9 @@
 45346	mániás
 45351	március
 45352	márciusi
-45353	márka
+45353	mágnás
 45354	márkanév
-45355	márkás
+45355	küszöb
 45356	mártás
 45361	mártír
 45362	mártogat
@@ -4886,7 +4886,7 @@
 45441	meditál
 45442	medúza
 45443	medve
-45444	megágyaz
+45444	memória
 45445	megáll
 45446	megálló
 45451	megárad
@@ -4968,7 +4968,7 @@
 45655	megszór
 45656	megtanít
 45661	megtép
-45662	megtölt
+45662	mexikói
 45663	megtöm
 45664	megtör
 45665	megtörik
@@ -4992,7 +4992,7 @@
 46135	meleg
 46136	melegház
 46141	melléfog
-46142	mellék
+46142	mohikán
 46143	mellékes
 46144	mellény
 46145	melléönt
@@ -5079,7 +5079,7 @@
 46362	mérnök
 46363	mérnöki
 46364	mérsékel
-46365	mérték
+46365	mókás
 46366	mész
 46411	mészkő
 46412	mészváz
@@ -5088,7 +5088,7 @@
 46415	méternyi
 46416	méterrúd
 46421	mézelő
-46422	mézes
+46422	mulatság
 46423	mézédes
 46424	mézga
 46425	mézgás
@@ -5131,7 +5131,7 @@
 46526	mohóság
 46531	molnárka
 46532	moly
-46533	mondakör
+46533	muskéta
 46534	mondóka
 46535	mongúz
 46536	monitor
@@ -5224,7 +5224,7 @@
 51163	műszak
 51164	műszőrme
 51165	műtárgy
-51166	műterem
+51166	műszer
 51211	műtrágya
 51212	művel
 51213	művelet
@@ -5237,7 +5237,7 @@
 51224	nadrágos
 51225	nagyágyú
 51226	nagybőgő
-51231	nagyít
+51231	nagyság
 51232	nagyító
 51233	nagymenő
 51234	nagynéni
@@ -5283,7 +5283,7 @@
 51342	nedvesít
 51343	negatív
 51344	negyedév
-51345	nehezék
+51345	nézőtér
 51346	nehezít
 51351	nehézfém
 51352	nehézkes
@@ -5295,7 +5295,7 @@
 51362	nektár
 51363	nemesfém
 51364	nemesgáz
-51365	nemesít
+51365	nitrogén
 51366	nemrég
 51411	nemzedék
 51412	neonbetű
@@ -5361,7 +5361,7 @@
 51552	nyakék
 51553	nyaklánc
 51554	nyakló
-51555	nyakörv
+51555	nővér
 51556	nyalábol
 51561	nyalóka
 51562	nyaral
@@ -5465,9 +5465,9 @@
 52244	odaküld
 52245	odalök
 52246	odamásol
-52251	odamér
+52251	oázis
 52252	odanéz
-52253	odaönt
+52253	ökológia
 52254	odapirít
 52255	odarepít
 52256	odasétál
@@ -5640,7 +5640,7 @@
 53135	páncél
 53136	páncélos
 53141	pánsíp
-53142	pára
+53142	páfrány
 53143	páradús
 53144	páratlan
 53145	párduc
@@ -5811,7 +5811,7 @@
 53622	pörköl
 53623	pörkölt
 53624	pörzsöl
-53625	pötty
+53625	párhuzam
 53626	precíz
 53631	prém
 53632	prémes
@@ -5846,7 +5846,7 @@
 54121	puszedli
 54122	pusztán
 54123	púder
-54124	púderes
+54124	plébános
 54125	púderez
 54126	púpoz
 54131	púpozott
@@ -5907,7 +5907,7 @@
 54262	ráborít
 54263	ráborul
 54264	rábólint
-54265	rábök
+54265	ráció
 54266	rácéloz
 54311	rács
 54312	rácsavar
@@ -5947,8 +5947,8 @@
 54366	rágcsál
 54411	rágcsáló
 54412	rágógumi
-54413	rágós
-54414	rágózik
+54413	régies
+54414	remekmű
 54415	ráguggol
 54416	rágurít
 54421	ráhagy
@@ -5964,9 +5964,9 @@
 54435	ráígér
 54436	ráír
 54441	ráíródik
-54442	rája
+54442	rémület
 54443	rájár
-54444	rájön
+54444	részvény
 54445	rákászik
 54446	ráken
 54451	rákerül
@@ -5984,7 +5984,7 @@
 54511	rálóg
 54512	rálógat
 54513	rálök
-54514	ráma
+54514	retikül
 54515	rámarkol
 54516	rámászik
 54521	ráment
@@ -6004,7 +6004,7 @@
 54543	rányom
 54544	ráolvas
 54545	ráörökít
-54546	rápakol
+54546	rendész
 54551	ráparkol
 54552	rápihen
 54553	rápirít
@@ -6098,7 +6098,7 @@
 55221	remény
 55222	rendelő
 55223	rendező
-55224	rendít
+55224	rögzít
 55225	rendőr
 55226	rendőri
 55231	rendszám
@@ -6107,11 +6107,11 @@
 55234	rengő
 55235	repedés
 55236	repeta
-55241	repít
+55241	romlás
 55242	reptér
 55243	repülő
 55244	reszel
-55245	reszelék
+55245	röntgen
 55246	reszelős
 55251	retek
 55252	rettentő
@@ -6195,15 +6195,15 @@
 55462	rozsomák
 55463	róka
 55464	rókalyuk
-55465	római
-55466	rózsa
+55465	rekord
+55466	rakás
 55511	rózsafa
 55512	rózsavíz
 55513	rózsás
 55514	rögeszme
 55515	rögös
 55516	rögtön
-55521	römi
+55521	röppen
 55522	römizik
 55523	rönk
 55524	röpköd
@@ -6258,7 +6258,7 @@
 55645	salátás
 55646	sampon
 55651	sapka
-55652	sarkkör
+55652	sárkány
 55653	sarkú
 55654	sarló
 55655	sarlós
@@ -6499,7 +6499,7 @@
 61126	sütöde
 61131	sütő
 61132	sütőpor
-61133	sütőtök
+61133	serpenyő
 61134	süveg
 61135	sűrít
 61136	sűrített
@@ -6532,7 +6532,7 @@
 61223	szakít
 61224	szakítás
 61225	szakító
-61226	szakkör
+61226	síremlék
 61231	szakma
 61232	szalad
 61233	szalag
@@ -6568,7 +6568,7 @@
 61323	szál
 61324	szálas
 61325	szálaz
-61326	szálka
+61326	sógor
 61331	szálkás
 61332	száll
 61333	szállás
@@ -6583,7 +6583,7 @@
 61346	számlap
 61351	számláló
 61352	számoló
-61353	számos
+61353	sólyom
 61354	számoz
 61355	számú
 61356	szándék
@@ -6593,7 +6593,7 @@
 61364	száradás
 61365	száradt
 61366	száraz
-61411	szárít
+61411	számtan
 61412	szárító
 61413	szárny
 61414	szárnyal
@@ -6709,7 +6709,7 @@
 62116	szilárd
 62121	sziluett
 62122	szilvalé
-62123	szilvás
+62123	szamuráj
 62124	szimulál
 62125	szint
 62126	szipogás
@@ -6767,7 +6767,7 @@
 62254	szójáték
 62255	szókép
 62256	szókincs
-62261	szólózik
+62261	szultán
 62262	szónok
 62263	szónoki
 62264	szónokol
@@ -6802,7 +6802,7 @@
 62353	szőkít
 62354	szőlőlé
 62355	szőlőmag
-62356	szőlős
+62356	szatén
 62361	szőnyeg
 62362	szőrme
 62363	szőtt
@@ -6824,7 +6824,7 @@
 62431	szüretel
 62432	szüreti
 62433	szürke
-62434	szürkül
+62434	szúnyog
 62435	szűk
 62436	szűkít
 62441	szűkül
@@ -6915,7 +6915,7 @@
 62662	táncest
 62663	táncház
 62664	tánckar
-62665	táncol
+62665	tacskó
 62666	táncoló
 63111	táncos
 63112	táncóra
@@ -6931,7 +6931,7 @@
 63126	táplált
 63131	táptalaj
 63132	tárca
-63133	tárcsa
+63133	tágas
 63134	tárcsás
 63135	tárgy
 63136	tárgyal
@@ -6962,7 +6962,7 @@
 63221	teafőző
 63222	teafű
 63223	teaház
-63224	tearózsa
+63224	tajték
 63225	teaszűrő
 63226	teatojás
 63231	teavaj
@@ -6981,7 +6981,7 @@
 63252	tejút
 63253	tejúti
 63254	tejüzem
-63255	tekebáb
+63255	tanév
 63256	teker
 63261	tekercs
 63262	tekézik
@@ -6993,10 +6993,10 @@
 63312	teleír
 63313	telek
 63314	teleszór
-63315	teletölt
+63315	téboly
 63316	telihold
 63321	telivér
-63322	telít
+63322	térkép
 63323	teljesít
 63324	teljesül
 63325	telő
@@ -7026,7 +7026,7 @@
 63365	termesz
 63366	termeszt
 63411	termetű
-63412	termék
+63412	tanító
 63413	termény
 63414	terméskő
 63415	termosz
@@ -7093,7 +7093,7 @@
 63556	tipp
 63561	tippel
 63562	tiszta
-63563	tisztít
+63563	típus
 63564	tisztító
 63565	titkár
 63566	titkos
@@ -7143,7 +7143,7 @@
 64122	tótágas
 64123	többféle
 64124	többiek
-64125	tökmag
+64125	tolmács
 64126	tökvirág
 64131	tölgyfa
 64132	töltény
@@ -7152,12 +7152,12 @@
 64135	tömeg
 64136	tömeges
 64141	tömény
-64142	tömít
+64142	törpe
 64143	tömítés
 64144	tömítő
 64145	tömjén
 64146	tömör
-64151	tömörít
+64151	tréfa
 64152	tömörül
 64153	tömött
 64154	tömő
@@ -7169,7 +7169,7 @@
 64164	törékeny
 64165	törlő
 64166	törmelék
-64211	törökméz
+64211	tréning
 64212	törött
 64213	törő
 64214	törtet
@@ -7177,7 +7177,7 @@
 64216	történet
 64221	törtszám
 64222	törzsfő
-64223	törzsi
+64223	trilógia
 64224	törzsű
 64225	tövises
 64226	tőkehal
@@ -7194,7 +7194,7 @@
 64245	trapéz
 64246	trendi
 64251	tréfás
-64252	tribün
+64252	tölcsér
 64253	trikolór
 64254	trikó
 64255	trikós
@@ -7263,7 +7263,7 @@
 64442	türkiz
 64443	tüske
 64444	tüskés
-64445	tüsszent
+64445	tűzhely
 64446	tüzel
 64451	tüzelő
 64452	tűlevelű
@@ -7353,12 +7353,12 @@
 65112	vadles
 65113	vadliba
 65114	vadméh
-65115	vadméz
+65115	vakító
 65116	vadnyúl
 65121	vadon
 65122	vadorzó
 65123	vadőr
-65124	vadrózsa
+65124	vitéz
 65125	vadszőlő
 65126	vadvirág
 65131	vagdalt
@@ -7424,9 +7424,9 @@
 65311	vágó
 65312	vágta
 65313	vágtázó
-65314	vágy
+65314	véletlen
 65315	vágyálom
-65316	vájat
+65316	vészjel
 65321	vájár
 65322	válasz
 65323	választ
@@ -7452,14 +7452,14 @@
 65355	vándorol
 65356	váratlan
 65361	várárok
-65362	várfal
+65362	verzió
 65363	várható
-65364	vármegye
+65364	vetkőzik
 65365	városfal
 65366	városház
 65411	városi
 65412	városias
-65413	várrom
+65413	vigyorgó
 65414	várvédő
 65415	vásár
 65416	vásárfia
@@ -7472,7 +7472,7 @@
 65431	vázlat
 65432	vázlatos
 65433	vegyész
-65434	vegyít
+65434	viszály
 65435	vegyjel
 65436	vegyszer
 65441	vegyül
@@ -7503,7 +7503,7 @@
 65522	vetület
 65523	vevő
 65524	vezet
-65525	vezeték
+65525	véradó
 65526	vezényel
 65531	vezér
 65532	vezéri
@@ -7540,7 +7540,7 @@
 65623	vibrál
 65624	vicc
 65625	vicsorgó
-65626	vicsorít
+65626	vőlegény
 65631	vidámság
 65632	videó
 65633	vidék
@@ -7653,7 +7653,7 @@
 66332	vörösréz
 66333	vulkán
 66334	vulkáni
-66335	zabkása
+66335	zsálya
 66336	zaboláz
 66341	zabszem
 66342	zacc
@@ -7700,7 +7700,7 @@
 66451	zeneszó
 66452	zenél
 66453	zenélő
-66454	zenés
+66454	zárka
 66455	zenész
 66456	zengő
 66461	zenit
@@ -7752,7 +7752,7 @@
 66615	zsebkés
 66616	zsebóra
 66621	zsebpénz
-66622	zsebtévé
+66622	ösvény
 66623	zselatin
 66624	zselé
 66625	zsemle
@@ -7775,7 +7775,7 @@
 66654	zsonglőr
 66655	zsömle
 66656	zsugor
-66661	zsugorít
+66661	tégely
 66662	zsúr
 66663	zsűri
 66664	zsűriz

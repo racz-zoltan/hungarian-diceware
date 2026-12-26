@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
 
@@ -164,7 +163,7 @@
 
     if (chosen.n === "év") {
       if (value >= 1e15) return "az univerzum kora többszöröse";
-      if (value >= 1e12) return formatBigNumber(value) + " év (≈ univerzum kora)";
+      if (value >= 1e12) return formatBigNumber(value) + " év (≈\u00a0univerzum kora)";
       if (value >= 1e9)  return formatBigNumber(value) + " év";
       if (value >= 1e6)  return formatBigNumber(value) + " év";
       if (value >= 1e3)  return formatBigNumber(value) + " év";
@@ -173,12 +172,17 @@
     return Math.round(value).toLocaleString("hu-HU") + " " + chosen.n;
   }
 
+  function formatDecimal(v, digits) {
+    return v.toFixed(digits).replace(".", ",");
+  }
+
   function formatBigNumber(v) {
    
     if (v >= 1e15) return v.toExponential(2).replace("e+", " × 10^").replace("+", "");
     const exp = Math.floor(Math.log10(v));
     const mantissa = v / Math.pow(10, exp);
-    return mantissa.toFixed(2) + " × 10^" + exp;
+    const sup = String(exp).replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+    return formatDecimal(mantissa, 2) + " × 10" + sup;
   }
 
   function crackSeconds(bits, gps) {
@@ -241,6 +245,7 @@
     state.listKey = key;
     document.querySelectorAll("[data-list]").forEach(btn => {
       btn.classList.toggle("is-active", btn.dataset.list === key);
+      btn.setAttribute("aria-pressed", String(btn.dataset.list === key));
     });
     updateListMeta();
 
@@ -258,19 +263,14 @@
     const list = LISTS[state.listKey];
     const haveList = !!(list.words && list.words.length === list.expected);
     const meta = $("listMeta");
-    if (haveList) {
-      meta.innerHTML =
-        `Aktív lista: <strong>${escapeHtml(list.label)}</strong> · ` +
-        `Entrópia / szó: <strong>${bitsPerWord(state.listKey).toFixed(2)} bit</strong> · ` +
-        `Dobás / szó: <strong>${list.diceRoll} kockadobás</strong>`;
-      meta.classList.remove("is-error");
-    } else {
+    meta.hidden = haveList;
+    meta.classList.toggle("is-error", !haveList);
+    if (!haveList) {
       const got = list.words ? list.words.length : 0;
       meta.innerHTML =
-        `⚠ A "<strong>${escapeHtml(list.label)}</strong>" lista nem tölthető be — ` +
+        `A(z) „<strong>${escapeHtml(list.label)}</strong>” lista nem tölthető be: ` +
         `várt <strong>${list.expected}</strong> szó, kapott <strong>${got}</strong>. ` +
-        `Cseréld le a <code>diceware_hungarian_long.js</code> tartalmát a teljes listára.`;
-      meta.classList.add("is-error");
+        `Töltsd újra az oldalt.`;
     }
   }
 
@@ -286,16 +286,33 @@
     })[c]);
   }
 
+  function setMeter(el, pct) {
+    el.style.transform = `translateX(${pct - 100}%)`;
+  }
+
+  /* A mező pontosan akkora, amekkora a jelmondat. */
+  function fitOutput(el) {
+    el.style.height = "0";
+    el.style.height = (el.scrollHeight + el.offsetHeight - el.clientHeight) + "px";
+  }
+
   function render() {
     const passphrase = renderPassphrase(state);
     const out = $("passphraseOutput");
     out.value = passphrase;
     out.placeholder = "A jelmondat itt fog megjelenni…";
+    fitOutput(out);
+
+    document.querySelectorAll("[data-count]").forEach(btn => {
+      const active = parseInt(btn.dataset.count, 10) === state.words.length;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
 
     $("wordCount").textContent = state.words.length;
 
     const bits = entropyBits(state);
-    $("entropyBits").textContent = bits.toFixed(1) + " bit";
+    $("entropyBits").textContent = formatDecimal(bits, 1) + " bit";
     $("entropyLengthInfo").textContent =
       passphrase.length > 0
         ? `${passphrase.length} karakter`
@@ -303,13 +320,14 @@
 
     const cls = entropyClass(bits);
     const meter = $("entropyMeterFill");
-    meter.style.width = (state.words.length === 0 ? 0 : cls.pct) + "%";
+    setMeter(meter, state.words.length === 0 ? 0 : cls.pct);
     meter.className = "meter-fill meter-" + cls.cls;
     $("entropyLabel").textContent = state.words.length === 0 ? "—" : cls.label;
     $("entropyLabel").className = "entropy-label entropy-" + cls.cls;
 
     renderCrackTable(bits, state.words.length === 0);
 
+    $("newBtn").disabled = state.words.length === 0;
     $("copyBtn").disabled = state.words.length === 0;
     $("shuffleBtn").disabled = state.words.length < 2;
     $("addWordBtn").disabled = state.words.length === 0;
@@ -353,6 +371,16 @@
       try { addWord(); } catch (e) { showListError(e.message); }
     });
     $("shuffleBtn").addEventListener("click", shuffle);
+    $("newBtn").addEventListener("click", () => {
+      try { generate(state.words.length); } catch (e) { showListError(e.message); }
+    });
+
+    const refit = () => {
+      fitOutput($("passphraseOutput"));
+      if (diceState.words.length > 0) fitOutput($("dicePassphraseOutput"));
+    };
+    window.addEventListener("resize", refit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
     document.querySelectorAll("input[name='separator']").forEach(r => {
       r.addEventListener("change", () => {
@@ -485,12 +513,13 @@
 
       const phrase = diceRenderPassphrase();
       $("dicePassphraseOutput").value = phrase;
+      fitOutput($("dicePassphraseOutput"));
 
       const bits = diceEntropyBits();
-      $("diceEntropyBits").textContent = bits.toFixed(1) + " bit";
+      $("diceEntropyBits").textContent = formatDecimal(bits, 1) + " bit";
       $("diceEntropyLengthInfo").textContent = phrase.length + " karakter";
       const cls = entropyClass(bits);
-      $("diceEntropyMeterFill").style.width = cls.pct + "%";
+      setMeter($("diceEntropyMeterFill"), cls.pct);
       $("diceEntropyMeterFill").className = "meter-fill meter-" + cls.cls;
       $("diceEntropyLabel").textContent = cls.label;
       $("diceEntropyLabel").className = "entropy-label entropy-" + cls.cls;
@@ -521,7 +550,7 @@
 
       if (digits.length !== expected) {
         diceResult.textContent =
-          `⚠ ${expected} db 1–6 közötti számjegy szükséges (pl. ${expected === 4 ? "2341" : "13456"}).`;
+          `${expected} darab, 1 és 6 közötti számjegy kell (pl. ${expected === 4 ? "2341" : "13456"}).`;
         diceResult.className = "dw-dice-result dw-dice-error";
         if (diceAddBtn) diceAddBtn.disabled = true;
         return;
@@ -533,14 +562,14 @@
       }
 
       if (!list.words || index >= list.words.length) {
-        diceResult.textContent = "⚠ Szó nem található a listában.";
+        diceResult.textContent = "Szó nem található a listában.";
         diceResult.className = "dw-dice-result dw-dice-error";
         if (diceAddBtn) diceAddBtn.disabled = true;
         return;
       }
 
       const word = list.words[index];
-      diceResult.textContent = `🎲 ${digits}  →  ${word}`;
+      diceResult.textContent = `${digits} → ${word}`;
       diceResult.className = "dw-dice-result dw-dice-ok";
       if (diceAddBtn) { diceAddBtn.disabled = false; diceAddBtn._currentWord = word; }
     }
@@ -659,61 +688,19 @@
       }
     });
 
-    function flashDiceCopyButton(ok) {
-      const btn = $("diceCopyBtn");
-      const orig = btn.textContent;
-      btn.textContent = ok ? "✓ Vágólapra másolva" : "✗ Másolás sikertelen";
-      btn.classList.add(ok ? "copy-ok" : "copy-fail");
-      setTimeout(() => { btn.textContent = orig; btn.classList.remove("copy-ok", "copy-fail"); }, 1800);
-    }
-
-
-    $("themeToggle").addEventListener("click", () => {
-      const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      try { localStorage.setItem("dw-theme", next); } catch (_) {}
-      updateThemeButton();
-    });
-
-
-    try {
-      const saved = localStorage.getItem("dw-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
-    } catch (_) {}
-    updateThemeButton();
+    function flashDiceCopyButton(ok) { flashButton($("diceCopyBtn"), ok); }
   }
 
-  function updateThemeButton() {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const wrap = $("themeToggle");
-    let icon = document.getElementById("themeToggleIcon");
-    if (!icon) {
-      icon = document.createElement("i");
-      icon.id = "themeToggleIcon";
-      icon.setAttribute("aria-hidden", "true");
-      wrap.insertBefore(icon, wrap.firstChild);
-    } else if (icon.tagName.toLowerCase() === "svg") {
-    
-      const newIcon = document.createElement("i");
-      newIcon.id = "themeToggleIcon";
-      newIcon.setAttribute("aria-hidden", "true");
-      icon.replaceWith(newIcon);
-      icon = newIcon;
-    }
-    icon.setAttribute("data-lucide", isDark ? "sun" : "moon");
-    if (typeof lucide !== "undefined" && lucide.createIcons) {
-      lucide.createIcons();
-    }
-  }
+  function flashCopyButton(ok) { flashButton($("copyBtn"), ok); }
 
-  function flashCopyButton(ok) {
-    const btn = $("copyBtn");
-    const orig = btn.textContent;
-    btn.textContent = ok ? "✓ Vágólapra másolva" : "✗ Másolás sikertelen";
+  function flashButton(btn, ok) {
+    const label = btn.querySelector("span");
+    clearTimeout(btn._flashTimer);
+    btn.classList.remove("copy-ok", "copy-fail");
     btn.classList.add(ok ? "copy-ok" : "copy-fail");
-    setTimeout(() => {
-      btn.textContent = orig;
+    label.textContent = ok ? "Vágólapra másolva" : "Nem sikerült a másolás";
+    btn._flashTimer = setTimeout(() => {
+      label.textContent = "Másolás";
       btn.classList.remove("copy-ok", "copy-fail");
     }, 1800);
   }
@@ -721,9 +708,6 @@
   function init() {
     wireUp();
     setListKey("long"); 
-    if (typeof lucide !== "undefined" && lucide.createIcons) {
-      lucide.createIcons();
-    }
   }
 
   if (document.readyState === "loading") {
