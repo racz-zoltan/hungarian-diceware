@@ -12,6 +12,7 @@ const PAGE = "/index.html";
 const OPTIONAL = [
   "/favicon.svg", "/favicon.ico", "/vilagos_kocka_32.png", "/vilagos_kocka_184.png",
   "/kockajelszo-ikonok/ikon-180.png", "/privacy-policy.html",
+  "/keepass-szolistak/magyar_szoszedet_7776.txt",
   ...["instrument-sans-400", "instrument-sans-500", "instrument-sans-600", "instrument-sans-700",
       "bricolage-grotesque-600", "bricolage-grotesque-800", "jetbrains-mono-500"]
     .flatMap(f => [`/fonts/${f}.woff2`, `/fonts/${f}-hu.woff2`])

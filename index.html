@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="diceware-theme.css" integrity="sha384-i+BhUJe4YKb2g8mQ/94nd8Q9sfEkRP0+9KWdST4dWIpdFpiYFvLFRBcQU0KkItlI" crossorigin="anonymous">
   <link rel="preload" href="fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <link rel="preload" href="fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="stylesheet" href="kockajelszo-arculat.css" integrity="sha384-2IocYqksMC1546kvMBEnnnYAvP5xIjj4MdhGSEsuZGQO16aIdscQpK8xyukd3SNP" crossorigin="anonymous">  
+  <link rel="stylesheet" href="kockajelszo-arculat.css" integrity="sha384-zutHs90sEi3HignKQo7Og6xSwernIVHzg6ZuC5vwnsIpiOHIJS2emt2wPEE3MYb8" crossorigin="anonymous">  
 
 </head>
 
@@ -325,6 +325,41 @@
   </section>
 
 
+  <section class="dw-card kj-wordlist" id="szolista">
+    <h2>Magyar szólista jelszókezelőhöz</h2>
+    <p>
+      Ha KeePassiumot használsz, a jelmondat-generátora ebből a 7776 szavas magyar listából
+      is tud válogatni.
+    </p>
+    <a id="wordlistDownload" class="btn primary" href="keepass-szolistak/magyar_szoszedet_7776.txt" download="magyar_szoszedet_7776.txt"><svg class="kj-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M4 20.5h16"/></svg>Szólista letöltése</a>
+
+    <h3>Betöltés a KeePassiumba iPhone-on</h3>
+    <ol>
+      <li>Töltsd le a listát, és mentsd a Fájlok appba.</li>
+      <li>A KeePassiumban nyisd meg a jelszógenerátort (<span lang="en">Random Generator</span>), és a <strong lang="en">Mode</strong> sorban válaszd a <strong lang="en">Passphrase</strong> lehetőséget.</li>
+      <li>Koppints a <strong lang="en">Wordlist</strong> sor bal oldalán a könyv ikonra.</li>
+      <li>A megnyíló lista alján válaszd az <strong lang="en">Import Wordlist…</strong> pontot, majd a letöltött fájlt.</li>
+      <li>A <strong lang="en">Words</strong> csúszkán állíts be legalább 6 szót.</li>
+    </ol>
+    <p>
+      <strong>A KeePassium a magyar szavaknál túlbecsüli a jelmondat erősségét.</strong>
+      A valódi érték a szavak számától függ: ebből a listából 6 szó kb. 78 bitet,
+      8 szó kb. 103 bitet ér.
+    </p>
+    <p>
+      A szavak többsége ékezetes. Ahol ez gondot okozhat, készítsd a jelmondatot ezen az oldalon,
+      és kapcsold be az ékezetek eltávolítását.
+    </p>
+    <p class="kj-wordlist-note">
+      A lista szabadon használható és továbbadható a
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+      licenc szerint. Összeállította: CarryPass / Rácz Zoltán, a szavak forrása a
+      <a href="https://hu.wiktionary.org/wiki/Kateg%C3%B3ria:Magyar_szavak_list%C3%A1ja" target="_blank" rel="noopener noreferrer">Magyar Wikiszótár</a>.
+      Az importálásról bővebben:
+      <a href="https://support.keepassium.com/docs/password-generator/" target="_blank" rel="noopener noreferrer">a KeePassium súgója</a> (angolul).
+    </p>
+  </section>
+
   <section class="dw-info-block">
     <h2>Mi ez?</h2>
     <p>
@@ -456,7 +491,7 @@
   <script src="diceware_hungarian_long.js" integrity="sha384-UihyID7mFEWyI4TKoIo14WP4zuKzELzAKiF6Y9Z61XyVZU1MFuIx765CpFqdAhBf" crossorigin="anonymous"></script> 
 
   <script src="diceware.js" integrity="sha384-/LTJ3eJMWzOB+q91Tfn46CQHU9PA4mlCMXVEGR+dp2SCJeiGMH9yXhnonD98Dfp7" crossorigin="anonymous" defer></script>
-  <script src="kockajelszo-pwa.js" integrity="sha384-sHJfAGilB0h51oxPJIeL5SMnfbtKnEo9VbkmosrR+aD71luWKQOC35eCtksDErbr" crossorigin="anonymous" defer></script>
+  <script src="kockajelszo-pwa.js" integrity="sha384-M4+kgzohZC1n00NxuzM/z3fGM6YISPPvBdyUWKwKMojixdgpYPKHjL/KG7hqrz6C" crossorigin="anonymous" defer></script>
 
 </body>
 </html>

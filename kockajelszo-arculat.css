@@ -380,6 +380,15 @@
 :root .dw-dice-options { margin-bottom: 24px; }
 :root #diceCopyBtn { margin: 12px 0 0; }
 
+/* ---------- Letölthető szólista ---------- */
+.kj-wordlist p { margin: 0 0 16px; max-width: 70ch; text-wrap: pretty; }
+.kj-wordlist h3 { margin: 24px 0 8px; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.kj-wordlist ol { margin: 0 0 16px; padding-left: 24px; }
+.kj-wordlist li { margin: 0 0 8px; max-width: 68ch; line-height: 1.6; text-wrap: pretty; }
+.kj-wordlist li::marker { color: var(--kj-muted); font-variant-numeric: tabular-nums; }
+:root .kj-wordlist a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.kj-wordlist .kj-wordlist-note { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--kj-muted); }
+
 /* ---------- Lábléc ---------- */
 :root .dw-footer {
   width: calc(100% - 32px); max-width: 800px; margin: 0 auto; padding: 24px 0;
@@ -423,6 +432,7 @@
   :root .dw-dice-lookup-row { grid-template-columns: minmax(0, 1fr) auto; }
   :root .dw-dice-lookup-row .custom-dropdown { grid-column: 1 / -1; }
   :root .dw-warning { padding: 16px; }
+  :root .kj-wordlist a.btn { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
